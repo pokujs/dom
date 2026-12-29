@@ -346,15 +346,32 @@ export const createWaitFor =
     callback: (context: AssertionCaptureContext) => Promise<T> | T,
     options?: waitForOptions
   ): Promise<T> => {
-    let lastOutcome: AssertionCaptureResult<T> | undefined;
-    let settled = false;
+    const timeout = Symbol();
+    type Poll = AssertionCaptureResult<T | typeof timeout>;
+    let lastOutcome: Poll | undefined;
+    let finishPending: ((error: unknown) => Promise<Poll>) | undefined;
     const wrappedCallback = async (): Promise<T> => {
-      const outcome = await captureAssertions(callback);
-      lastOutcome = outcome;
+      let timeoutError: unknown;
+      let finish!: () => void;
+      const deadline = new Promise<typeof timeout>((resolve) => {
+        finish = () => resolve(timeout);
+      });
+      const pending = captureAssertions<T | typeof timeout>((context) =>
+        Promise.race([callback(context), deadline])
+      );
+      finishPending = (error) => {
+        timeoutError = error;
+        finish();
+        return pending;
+      };
+      const outcome = await pending;
+      finishPending = undefined;
       if (outcome.status === 'failed') {
-        if (settled) outcome.report();
+        lastOutcome = outcome;
         throw outcome.error;
       }
+      if (outcome.value === timeout) throw timeoutError;
+      lastOutcome = outcome;
       return outcome.value;
     };
 
@@ -363,10 +380,9 @@ export const createWaitFor =
       lastOutcome?.report();
       return value;
     } catch (error) {
+      await finishPending?.(error);
       lastOutcome?.report();
       throw error;
-    } finally {
-      settled = true;
     }
   };
 
