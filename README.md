@@ -131,11 +131,8 @@ This package includes:
 
 ## Development
 
-The next DOM release requires Poku 4.6 or later with the public serializer API.
-During review, CI builds the pinned core integration candidate in
-`.github/actions/setup-core/action.yml`. Its temporary 4.6.0 package is local to
-the CI job; it is not published to npm. Replace this candidate setup with the
-released dependency before publishing DOM.
+`@pokujs/dom` 2.x requires Poku 4.6.0 or later. If you use an older version
+of Poku, stay on `@pokujs/dom` 1.x.
 
 DOM environment setup registers assertion rendering for the active adapter's
 real Node implementation. Its actual/expected formatting is limited to 2,000 content characters, 200
