@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [2.0.0](https://github.com/pokujs/dom/compare/dom-v1.3.2...dom-v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* DOM assertion rendering requires Poku 4.6.0 or later.
+
+### Features
+
+* render DOM assertions through public Poku serializers ([#21](https://github.com/pokujs/dom/issues/21)) ([400b232](https://github.com/pokujs/dom/commit/400b232e9fab73c6f89ccee38e738b879880f04e))
+
+
+### Bug Fixes
+
+* poll Poku assertions through the public capture API ([#22](https://github.com/pokujs/dom/issues/22)) ([ff5fc30](https://github.com/pokujs/dom/commit/ff5fc3069131241b28a1508fd3bfaa00000aa4ba))
+* report pending assertions before waitFor times out ([#24](https://github.com/pokujs/dom/issues/24)) ([e96ee10](https://github.com/pokujs/dom/commit/e96ee10b0be64c60fb27f959aa23e3e14f599879))
+
 ## [1.3.2](https://github.com/pokujs/dom/compare/dom-v1.3.1...dom-v1.3.2) (2026-10-22)
 
 
