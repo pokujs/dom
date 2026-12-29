@@ -171,6 +171,8 @@ await waitFor(
 );
 ```
 
+If a callback is still running at timeout, `waitFor` reports assertion failures
+already captured without waiting for the callback to finish.
 Always await the callback's work. Assertions that outlive a settled poll are
 handled normally and cannot silently fail an already completed attempt.
 

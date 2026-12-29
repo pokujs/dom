@@ -146,6 +146,37 @@ await describe('waitFor public assertion capture integration', async () => {
     nodeAssert.strictEqual(output.match(/winning assertion/g)?.length, 1);
   });
 
+  await it('reports a failed assertion before pending cleanup finishes', async () => {
+    let release!: () => void;
+    const cleanup = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    try {
+      let thrown: unknown;
+      const result = await captureAssertions(async () => {
+        try {
+          await createWaitFor()(
+            async () => {
+              try {
+                assert.strictEqual(1, 2, 'failure before cleanup');
+              } finally {
+                await cleanup;
+              }
+            },
+            { timeout: 10 }
+          );
+        } catch (error) {
+          thrown = error;
+        }
+      });
+      nodeAssert.ok(thrown instanceof Error);
+      nodeAssert.match(thrown.message, /Timed out/);
+      nodeAssert.strictEqual(result.status, 'failed');
+    } finally {
+      release();
+    }
+  });
+
   await it('reports a pending assertion when its callback finishes after timeout', async () => {
     const previous = process.exitCode;
     const write = process.stdout.write;
