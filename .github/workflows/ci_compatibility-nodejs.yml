@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - '.github/workflows/ci_compatibility-nodejs.yml'
-      - '.github/actions/setup-core/**'
       - 'src/**'
       - 'tests/**'
       - 'package-lock.json'
@@ -14,7 +13,6 @@ on:
   pull_request:
     paths:
       - '.github/workflows/ci_compatibility-nodejs.yml'
-      - '.github/actions/setup-core/**'
       - 'src/**'
       - 'tests/**'
       - 'package-lock.json'
@@ -48,9 +46,6 @@ jobs:
 
       - name: 📦 Installing Dependencies
         run: npm ci
-
-      - name: Build proposed Poku APIs
-        uses: ./.github/actions/setup-core
 
       - name: 🔬 Node ${{ matrix.node-version }}
         run: npm run test:node:process && npm run test:node:none
