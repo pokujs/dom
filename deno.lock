@@ -8,8 +8,6 @@
     "npm:cross-env@^10.1.0": "10.1.0",
     "npm:happy-dom@^20.8.9": "20.9.0",
     "npm:jsdom@^26.1.0": "26.1.0",
-    "npm:poku@*": "4.3.0",
-    "npm:poku@^4.3.0": "4.3.0",
     "npm:rimraf@^6.0.1": "6.1.3",
     "npm:tsx@^4.21.0": "4.21.0",
     "npm:typescript@^6.0.2": "6.0.3"
@@ -501,10 +499,6 @@
     "picocolors@1.1.1": {
       "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="
     },
-    "poku@4.3.0": {
-      "integrity": "sha512-s6xHA93lzirvScBuW5UxUAbx4Cw6C/5MEMTe/27jTtLkDmIsWNpUH2CiMbSOKMxLGj7C3JoM2zfacu3kCrlk3Q==",
-      "bin": true
-    },
     "pretty-format@27.5.1": {
       "integrity": "sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==",
       "dependencies": [
@@ -657,7 +651,7 @@
         "npm:cross-env@^10.1.0",
         "npm:happy-dom@^20.8.9",
         "npm:jsdom@^26.1.0",
-        "npm:poku@^4.3.0",
+        "npm:poku@^4.6.0",
         "npm:rimraf@^6.0.1",
         "npm:tsx@^4.21.0",
         "npm:typescript@^6.0.2"

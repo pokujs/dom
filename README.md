@@ -131,6 +131,19 @@ This package includes:
 
 ## Development
 
+`@pokujs/dom` 2.x requires Poku 4.6.0 or later. If you use an older version
+of Poku, stay on `@pokujs/dom` 1.x.
+
+DOM environment setup registers assertion rendering for the active adapter's
+real Node implementation. Its actual/expected formatting is limited to 2,000 content characters, 200
+visited nodes, and 10 levels of descendants. Truncated output ends with an
+ellipsis. Switching adapters replaces the registration; `disposeDomSerializer()`
+removes it explicitly when tearing down an environment. DOM-like plain objects
+retain Poku's normal object rendering.
+
+Native AssertionError messages and stacks remain unchanged; these formatter
+limits do not alter the runtime's own object inspection.
+
 ```bash
 npm ci
 npm run check

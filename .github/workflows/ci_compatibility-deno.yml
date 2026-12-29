@@ -54,4 +54,4 @@ jobs:
         run: npm ci
 
       - name: 🔬 Deno ${{ matrix.deno-version }}
-        run: npm run test:deno
+        run: npm run test:deno:process && npm run test:deno:none

@@ -54,4 +54,4 @@ jobs:
         run: npm ci
 
       - name: 🔬 Bun ${{ matrix.bun-version }}
-        run: npm run test:bun
+        run: npm run test:bun:process && npm run test:bun:none
